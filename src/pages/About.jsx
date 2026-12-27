@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import CustomCursor from '../components/CustomCursor'
 import SiteHeader from '../components/SiteHeader'
+import RecommendationsSection from '../components/RecommendationsSection'
 
 /* From the Figma "Experience" and "Tools" frames. */
 const experience = [
@@ -70,6 +71,8 @@ export default function About() {
         </h1>
 
         <div className="mt-16 space-y-32">
+          <RecommendationsSection matchPage />
+
           <Section title="Experience">
             {experience.map((job) => (
               <Row key={job.company} name={job.company} tags={job.tags} current={job.current} detail={job.role}>

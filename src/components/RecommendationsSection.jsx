@@ -4,7 +4,7 @@ const recs = [
   {
     name: 'Melissa Molina',
     title: 'Creative Director',
-    company: 'Napster · ex-Nickelodeon',
+    company: 'Napster · Google Flow',
     image: '/rec-melissa.png',
     short: "Ayesha jumped right in, identified pain points, uncovered opportunities through research, and translated them into thoughtful flows and prototypes. She's proactive, innovative, and never afraid to take bold design risks that pay off.",
     full: "I was fortunate to collaborate with her on projects like an AI-powered personal assistant. Even when the direction was unclear, Ayesha jumped right in, identified pain points, uncovered opportunities through research, and translated them into thoughtful flows and prototypes. Her work was always rooted in user needs while still pushing the boundaries of what design and AI experiences could be.\n\nShe also spearheaded a full restructure of our design library, setting processes and guidelines that improved efficiency and consistency across the company. She's proactive, innovative, and never afraid to test new tools or take bold design risks that pay off.\n\nOn top of her product design expertise, Ayesha brings animation, prototyping, and even coding skills that give her work a unique edge. And beyond her skills, she's a genuinely collaborative and great person to work with, plus she comes with the sweetest green cheek conure birdie named Boo Boo!\n\nI can't say enough good things about her. Any team would be incredibly lucky to have Ayesha driving innovation and creating experiences that are not only beautiful but impactful.",
@@ -12,7 +12,7 @@ const recs = [
   {
     name: 'Justin Hebert',
     title: 'CEO',
-    company: 'MIT · ex-Microsoft',
+    company: 'Robert Half · MIT Judge · ex-Microsoft',
     image: '/rec-justin.jpeg',
     short: "Her enthusiasm and creativity added so much to the project. Ayesha is a true professional who flourishes on the cutting edge of XR design. Looking forward to working with her again.",
     full: "Ayesha was a pleasure to work with on my startup as an XR Designer. Her enthusiasm and creativity added so much to the project. From creating compelling mood boards to deeply researching the competitor landscape, she ensured the design was best-in-class. She has a keen sense of organization, generating user journeys and flows to clarify and modify paths prior to development. I like that she created multiple options and quickly adapted the design to changing requirements and patiently shepherded the experience through many iterations. She is responsive to feedback and creates systems for capturing and responding to commentary. Really appreciated her advice on unanticipated pain points and taking overall ownership of the user experience.\n\nThe highlight was the dev handoff, which streamlined getting the assets from design to dev to expedite the implementation phase. Ayesha is a true professional who flourishes on the cutting edge of XR design.\n\nLooking forward to sharing her designs when the app launches. And I hope to work again with her again in the future!",
@@ -20,7 +20,7 @@ const recs = [
   {
     name: 'Scott Wueschinski',
     title: 'Technical Director',
-    company: 'Thoughtworks · ex-Avanade',
+    company: 'Thoughtworks · Genpact',
     image: '/rec-scott.png',
     short: "Ayesha's creativity, technical skills, and commitment to excellence have been critical to our project's success. Her ability to design and implement using ReactJS, CSS, and Swift streamlined our processes.",
     full: "I had the pleasure of working closely with Ayesha on the visual design for our Stripe partnership solution and several other currently underway pursuits. From the beginning, Ayesha's creativity, technical skills, and commitment to excellence have been critical to our project's success.\n\nAyesha's extensive experience in product design, storytelling, and content visualization made her an invaluable asset to our team. Her background in designing mobile and web apps and her passion for mixed reality gave us unique insights and innovative solutions.\n\nDuring our collaboration, Ayesha's ability to design and implement her concepts using ReactJS, CSS, and Swift streamlined our processes and enhanced the final product. This multifaceted skillset distinguishes her from other designers benefiting our projects and Thoughtworks.\n\nOne of Ayesha's most admirable qualities is her dedication to creating products that are accessible, modern, and engaging. She consistently collaborates with the team, bouncing ideas around and fostering an atmosphere of creativity and fun. Ayesha's impressive list of accolades, including the Spotlight Award for Thoughtworks, reflects her commitment to excellence and community development.",
@@ -92,7 +92,8 @@ function RecCard({ rec, expanded, onToggle }) {
   )
 }
 
-export default function RecommendationsSection() {
+/* `matchPage` uses the About page's type and side margins. */
+export default function RecommendationsSection({ matchPage }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
   const [expanded, setExpanded] = useState(null)
@@ -107,25 +108,25 @@ export default function RecommendationsSection() {
   }, [])
 
   return (
-    <section id="recommendations" className="relative bg-white py-24 overflow-hidden">
-      <div ref={ref} className="max-w-[1400px] mx-auto">
+    <section id="recommendations" className={`relative bg-white overflow-hidden ${matchPage ? '-mx-4' : 'py-24'}`}>
+      <div ref={ref} className={matchPage ? '' : 'max-w-[1400px] mx-auto'}>
         {/* Heading */}
         <div
-          className="px-8 lg:px-16 mb-12 transition-all duration-1000"
+          className={`mb-12 transition-all duration-1000 ${matchPage ? 'px-4' : 'px-8 lg:px-16'}`}
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0)' : 'translateY(30px)',
           }}
         >
-          <p className="text-[11px] uppercase tracking-[0.2em] text-gray-400 font-medium mb-3">Recommendations</p>
-          <h2 className="font-serif text-3xl lg:text-5xl text-gray-900 leading-tight max-w-[700px]">
+          <p className={`text-[11px] uppercase text-gray-400 mb-3 ${matchPage ? 'font-geist-mono font-normal tracking-[0.64px]' : 'font-medium tracking-[0.2em]'}`}>Recommendations</p>
+          <h2 className={matchPage ? 'text-[32px] leading-10 tracking-[-1.32px] text-ink' : 'font-serif text-3xl lg:text-5xl text-gray-900 leading-tight max-w-[700px]'}>
             Don't just take my word for it, hear theirs.
           </h2>
         </div>
 
         {/* Horizontal scroll cards */}
         <div
-          className="flex gap-5 overflow-x-auto pb-6 px-8 lg:px-16 transition-all duration-1000"
+          className={`flex items-start gap-5 overflow-x-auto pb-6 transition-all duration-1000 ${matchPage ? 'justify-center-safe px-4' : 'px-8 lg:px-16'}`}
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0)' : 'translateY(30px)',
@@ -142,7 +143,7 @@ export default function RecommendationsSection() {
             />
           ))}
           {/* Spacer at end */}
-          <div className="flex-shrink-0 w-8" />
+          {!matchPage && <div className="flex-shrink-0 w-8" />}
         </div>
       </div>
     </section>
