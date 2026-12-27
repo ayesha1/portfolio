@@ -7,7 +7,8 @@ const bags = [
   { name: 'Re-Nylon Shoulder Bag', brand: "Prada FW '25", image: '/closet-bag4.jpg', logo: 'PRADA' },
 ]
 
-export default function ClosetExperiment({ visible }) {
+/* `bare` renders only the demo, for the Playground page's cards. */
+export default function ClosetExperiment({ visible, bare }) {
   const [activeIndex, setActiveIndex] = useState(2)
   const [animIndex, setAnimIndex] = useState(2)
   const dragRef = useRef(null)
@@ -32,30 +33,7 @@ export default function ClosetExperiment({ visible }) {
 
   const current = bags[activeIndex]
 
-  return (
-    <div
-      className="flex items-center gap-12 lg:gap-20 max-w-[1400px] mx-auto px-8 transition-all duration-1000"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(60px)',
-      }}
-    >
-      {/* Left — info */}
-      <div className="flex-shrink-0 max-w-[280px]">
-        <span className="text-[10px] font-mono text-gray-300 block mb-2">02</span>
-        <h3 className="font-serif text-2xl lg:text-3xl text-gray-900 mb-3 leading-tight">Spatial Closet</h3>
-        <p className="text-[13px] text-gray-400 leading-relaxed mb-6">
-          A Vision Pro closet experience. Swipe through your wardrobe in spatial glass panels.
-        </p>
-        <div className="flex gap-2 flex-wrap">
-          {['visionOS', 'Spatial UI', 'Glass'].map(tag => (
-            <span key={tag} className="text-[11px] text-gray-400 border border-gray-200 px-3 py-1 rounded-full">{tag}</span>
-          ))}
-        </div>
-      </div>
-
-      {/* Right — Vision Pro scene */}
-      <div className="flex-1 flex justify-center">
+  const demo = (
         <div
           className="relative rounded-[28px] overflow-hidden select-none"
           style={{ width: '640px', height: '420px' }}
@@ -228,6 +206,35 @@ export default function ClosetExperiment({ visible }) {
             <div className="w-[48px] h-[5px] rounded-full bg-white/25" />
           </div>
         </div>
+  )
+
+  if (bare) return demo
+
+  return (
+    <div
+      className="flex items-center gap-12 lg:gap-20 max-w-[1400px] mx-auto px-8 transition-all duration-1000"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translateY(0)' : 'translateY(60px)',
+      }}
+    >
+      {/* Left — info */}
+      <div className="flex-shrink-0 max-w-[280px]">
+        <span className="text-[10px] font-mono text-gray-300 block mb-2">02</span>
+        <h3 className="font-serif text-2xl lg:text-3xl text-gray-900 mb-3 leading-tight">Spatial Closet</h3>
+        <p className="text-[13px] text-gray-400 leading-relaxed mb-6">
+          A Vision Pro closet experience. Swipe through your wardrobe in spatial glass panels.
+        </p>
+        <div className="flex gap-2 flex-wrap">
+          {['visionOS', 'Spatial UI', 'Glass'].map(tag => (
+            <span key={tag} className="text-[11px] text-gray-400 border border-gray-200 px-3 py-1 rounded-full">{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* Right — Vision Pro scene */}
+      <div className="flex-1 flex justify-center">
+        {demo}
       </div>
     </div>
   )

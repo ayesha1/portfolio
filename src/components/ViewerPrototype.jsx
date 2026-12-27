@@ -442,7 +442,7 @@ function ProductCard({ onClose, onOpen, onAdd }) {
           <img src="/viewer-icons/cart.svg" alt="" style={{ width: '14px', height: '11px', filter: 'brightness(0)' }} />
           {/* + badge */}
           <span
-            className="absolute flex items-center justify-center text-white font-bold"
+            className="absolute flex items-center justify-center text-white"
             style={{
               top: '-3px',
               right: '-3px',
@@ -450,12 +450,13 @@ function ProductCard({ onClose, onOpen, onAdd }) {
               height: '13px',
               borderRadius: '999px',
               background: '#000',
-              fontSize: '10px',
-              lineHeight: 1,
               border: '1.5px solid #fff',
             }}
           >
-            +
+            {/* Drawn rather than typed: a "+" character sits off-centre at this size */}
+            <svg width="6" height="6" viewBox="0 0 6 6" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 1v4M1 3h4" />
+            </svg>
           </span>
         </button>
       </div>

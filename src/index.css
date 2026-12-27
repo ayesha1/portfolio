@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Design system tokens (Figma "Design System" frame) */
+@theme {
+  --color-surface: #fdfdfd;
+  --color-line: #f7f7f7;
+  --color-ink: #343434;
+  --color-muted: #9d9d9d;
+  --color-inverse: #1a1a1a;
+  --color-inverse-hover: #000000;
+  --color-accent: #ff096f;
+  --color-link: #0000ee;
+  /* Homepage type scale, one step up from the Figma sizes */
+  --text-intro: 24px;
+  --text-intro--line-height: 31px;
+  --text-intro--letter-spacing: -0.68px;
+  --text-ui: 14px;
+  --text-ui--line-height: 22px;
+  --text-label: 12px;
+  --text-label--line-height: 21px;
+  --text-label--letter-spacing: 0.64px;
+  --font-geist: "Geist", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+}
+
 @theme {
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;

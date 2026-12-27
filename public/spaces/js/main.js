@@ -43,7 +43,9 @@ function initCustomCursor() {
   });
 }
 
-initCustomCursor();
+// ?embed opens straight on the dashboard, for the homepage card
+const embedded = new URLSearchParams(window.location.search).has('embed');
+if (!embedded) initCustomCursor();
 
 import { urlToSeed, extractDomain, deriveSceneParams } from './seed.js';
 import { startLoading } from './loading.js';
@@ -102,27 +104,29 @@ function handleGenerate() {
   showView('view-loading');
 
   // Start the loading sequence
-  startLoading(url, () => {
-    // Prepare dashboard
-    const domainName = domain.split('.')[0];
-    setProjectName(domainName);
-    setBrandName(domain);
+  startLoading(url, () => openDashboard(url, domain));
+}
 
-    // Build 3D scene
-    try {
-      const seed = urlToSeed(url);
-      const params = deriveSceneParams(seed);
-      buildScene(canvas, params);
-    } catch (e) {
-      console.error('Scene build error:', e);
-    }
+function openDashboard(url, domain) {
+  // Prepare dashboard
+  const domainName = domain.split('.')[0];
+  setProjectName(domainName);
+  setBrandName(domain);
 
-    // Switch to dashboard
-    showView('view-dashboard');
+  // Build 3D scene
+  try {
+    const seed = urlToSeed(url);
+    const params = deriveSceneParams(seed);
+    buildScene(canvas, params);
+  } catch (e) {
+    console.error('Scene build error:', e);
+  }
 
-    // Auto-show chat bubble after a moment
-    showChatBubble();
-  });
+  // Switch to dashboard
+  showView('view-dashboard');
+
+  // Auto-show chat bubble after a moment
+  showChatBubble();
 }
 
 // ── Event Listeners ──
@@ -136,6 +140,8 @@ urlInput.addEventListener('keydown', (e) => {
 
 // Initialize dashboard interactions
 initDashboard();
+
+if (embedded) openDashboard('https://ikea.com', 'ikea.com');
 
 // ── Shake Animation (inline) ──
 const style = document.createElement('style');

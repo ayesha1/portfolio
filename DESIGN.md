@@ -2,6 +2,50 @@
 
 A reference for the visual language, motion, and patterns used across this portfolio.
 
+## Two visual systems
+
+The redesigned homepage (`/`) follows **Homepage (2026)** below. Everything after it describes the previous homepage (`/v1`) and the case studies.
+
+## Homepage (2026)
+
+Based on the Figma "Design System" frame. Tokens live in the `@theme` block of [src/index.css](src/index.css). Flat white surfaces, the purple dot cursor (`CustomCursor`), no glass.
+
+**Fonts** (Google Fonts, loaded in `index.html`): `font-geist` for text at weight 500 and section labels at 400, `font-geist-mono` reserved for metadata.
+
+**Type scale** (one step larger than the Figma frame)
+
+| Token | Size / line | Tracking | Used for | Figma size |
+|---|---|---|---|---|
+| `text-intro` | 24 / 31px (20px on mobile) | -0.68px | Intro statement | 20 / 26 |
+| `text-ui` | 14 / 22px | 0 | Navigation, card title and client | 12 |
+| `text-label` | 12 / 21px | +0.64px | Uppercase section labels | 10 |
+
+**Color**
+
+| Token | Value |
+|---|---|
+| `ink` | `#343434` |
+| `muted` | `#9d9d9d` |
+| `surface` | `#fdfdfd` |
+| `line` | `#f7f7f7` |
+| `inverse` / `inverse-hover` | `#1a1a1a` / `#000000` |
+| `accent` | `#ff096f` |
+| `link` | `#0000ee` |
+
+**Components**: [SiteHeader](src/components/SiteHeader.jsx), [WorkCard](src/components/WorkCard.jsx) (narrow spans 4 of 12 columns, wide spans 8), [ScaledStage](src/components/ScaledStage.jsx), [PhoneTrio](src/components/PhoneTrio.jsx).
+
+## About page
+
+[About.jsx](src/pages/About.jsx) at `/about`: Experience, then Tools. Heading column on the left (32/40), rows divided by `line` on the right.
+
+## Process page
+
+`/process`: two terminal pipelines (IBM Plex Mono on #0f1213). Steps animate pending (gray) → active (spinner) → done (#5fba42) while on screen, then repeat. A `waiting` step keeps spinning. Reduced motion shows the final state.
+
+## Playground page
+
+`/playground`: homepage card grid (WorkCard sizes wide, narrow, half) with the live experiments inside, scaled by ScaledStage. Closet and AI experiments take `bare` to drop their text column.
+
 ## Principles
 
 - **Soft glassmorphism over flat surfaces** — translucent cards, blurred backdrops, layered depth.
