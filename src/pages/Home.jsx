@@ -201,7 +201,7 @@ export default function Home() {
             <WorkCard id="case-telus" size="narrow" {...card('AI', 'Consumer')} title="Designing for the Future of Telecom" client="Thoughtworks, Google x Telus" to="/case-study/telus" interactive>
               <TelusMedia onOpen={() => navigate('/case-study/telus')} />
             </WorkCard>
-            <WorkCard size="wide" {...card('AI', 'Consumer')} title="AI Virtual Co-host for streaming using Vision, NVIDIA and Inworld AI" client="Logitech">
+            <WorkCard size="wide" {...card('AI', 'Consumer')} title="AI Virtual Co-host for streaming using Vision, NVIDIA and Inworld AI" client="Logitech" href="https://www.youtube.com/watch?v=6nJQ91-a0IY&t=1s">
               <VideoMedia frame={wide} src={sidekickVideo} poster={sidekickPoster} label="Screen recording of Sidekick in Streamlabs Desktop" className="w-[833px]" />
             </WorkCard>
 
