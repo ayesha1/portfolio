@@ -4,6 +4,7 @@ import HomeV1 from './pages/HomeV1'
 import About from './pages/About'
 import Process from './pages/Process'
 import Playground from './pages/Playground'
+import EditorCaseStudy from './pages/EditorCaseStudy'
 import TelusCaseStudy from './components/TelusCaseStudy'
 import ViewerCaseStudy from './components/ViewerCaseStudy'
 import SonaphiCaseStudy from './components/SonaphiCaseStudy'
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/process" element={<Process />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/v1" element={<HomeV1 />} />
+        <Route path="/case-study/editor" element={<EditorCaseStudy />} />
         <Route path="/case-study/telus" element={<><CustomCursor /><TelusCaseStudy /></>} />
         <Route path="/case-study/viewer" element={<><CustomCursor /><ViewerCaseStudy /></>} />
         <Route path="/case-study/sonaphi" element={<><CustomCursor /><SonaphiCaseStudy /></>} />

@@ -215,7 +215,7 @@ export default function Home() {
             <WorkCard id="case-sonaphi" size="narrow" {...card('AI', 'Health Tech', '0→1')} title="Research App that Powers AI COVID-19 Testing" client="Sonaphi" to="/case-study/sonaphi" interactive>
               <SonaphiMedia onOpen={() => navigate('/case-study/sonaphi')} />
             </WorkCard>
-            <WorkCard size="narrow" {...card('Platform', 'Design Systems', '3D / XR')} title="3D World Editor Design System" client="Napster">
+            <WorkCard size="narrow" {...card('Platform', 'Design Systems', '3D / XR')} title="3D World Editor Design System" client="Napster" to="/case-study/editor">
               <VideoMedia frame={narrow} src={editorVideo} poster={editorPoster} label="Screen recording of the 3D world editor" className="w-[505px]" />
             </WorkCard>          </div>
         </section>
