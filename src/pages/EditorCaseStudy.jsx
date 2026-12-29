@@ -154,7 +154,7 @@ export default function EditorCaseStudy() {
               After launch, more and more people were using our products. Instead of designing every new feature from scratch, we turned what we already had into a design system developers could pull from directly.
             </p>
             <figure>
-              <video className={frame} src={lightDarkVideo} poster={lightDarkPoster} aria-label="Screen recording of the Figma library switching the dashboard and editor between dark and light mode" controls autoPlay muted loop playsInline />
+              <video className={frame} src={lightDarkVideo} poster={lightDarkPoster} aria-label="Screen recording of the Figma library switching the dashboard and editor between dark and light mode" autoPlay muted loop playsInline />
               <figcaption className="mt-3 text-[13px] text-gray-400">One library, two themes: switching the dashboard and editor between dark and light.</figcaption>
             </figure>
           </ContentSection>
