@@ -14,6 +14,7 @@ export default function CustomCursor() {
   const [cardType, setCardType] = useState(null)
   const [onHero, setOnHero] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [onClickable, setOnClickable] = useState(false)
   const [cursorIcon, setCursorIcon] = useState(null) // 'external' | 'locked' | null
   const pos = useRef({ x: 0, y: 0 })
   const target = useRef({ x: 0, y: 0 })
@@ -55,6 +56,11 @@ export default function CustomCursor() {
           setCursorIcon(null)
         }
       }
+      /* Anything else clickable. data-interactive="false" marks an area inside a
+         clickable card where a click does nothing. */
+      const hit = e.target.closest('a, button, select, label, [role="button"], .cursor-pointer, [data-interactive]')
+      setOnClickable(!!hit && hit.getAttribute('data-interactive') !== 'false')
+
       // Check if over hero section
       const hero = e.target.closest('#hero')
       setOnHero(!!hero)
@@ -96,8 +102,8 @@ export default function CustomCursor() {
       <div
         className="rounded-full -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
         style={{
-          width: onCard ? '60px' : '12px',
-          height: onCard ? '60px' : '12px',
+          width: onCard ? '60px' : onClickable ? '36px' : '12px',
+          height: onCard ? '60px' : onClickable ? '36px' : '12px',
           background: onCard
             ? `radial-gradient(circle, ${colors.bg} 0%, transparent 70%)`
             : onHero ? 'rgba(255, 255, 255, 0.8)' : 'rgba(180, 140, 170, 0.5)',

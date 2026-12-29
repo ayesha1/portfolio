@@ -44,9 +44,9 @@ function TelusMedia({ onOpen }) {
   const [setNode, visible] = useInView()
 
   return (
-    <div ref={setNode} className="absolute inset-0" onClick={onOpen}>
+    <div ref={setNode} className="absolute inset-0" data-interactive onClick={onOpen}>
       <ScaledStage {...narrow}>
-        <div className="absolute left-[138px] top-[88px]" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute left-[138px] top-[88px]" data-interactive="false" onClick={(e) => e.stopPropagation()}>
           <ChatbotDemo isVisible={visible} />
         </div>
       </ScaledStage>
@@ -59,9 +59,9 @@ function TelusMedia({ onOpen }) {
    underneath as the placeholder while it loads. */
 function SpacesMedia({ onOpen }) {
   return (
-    <div className="absolute inset-0" onClick={onOpen}>
+    <div className="absolute inset-0" data-interactive onClick={onOpen}>
       <ScaledStage {...wide}>
-        <div className="absolute left-[118px] top-[97px] h-[502px] w-[888px] overflow-hidden rounded-lg" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute left-[118px] top-[97px] h-[502px] w-[888px] overflow-hidden rounded-lg" data-interactive="false" onClick={(e) => e.stopPropagation()}>
           <img src={agentConfig} alt="" className="absolute inset-0 size-full object-cover" />
           <iframe
             src="/spaces/index.html?embed"
@@ -82,10 +82,10 @@ function SpacesMedia({ onOpen }) {
    clicks on the card around it open the case study. */
 function ViewerMedia({ onOpen }) {
   return (
-    <div className="absolute inset-0" onClick={onOpen}>
+    <div className="absolute inset-0" data-interactive onClick={onOpen}>
       <ScaledStage {...narrow}>
         <div className="flex h-full items-center justify-center font-sans font-normal">
-          <div className="scale-[0.81]" onClick={(e) => e.stopPropagation()}>
+          <div className="scale-[0.81]" data-interactive="false" onClick={(e) => e.stopPropagation()}>
             <ViewerPrototype />
           </div>
         </div>
@@ -99,10 +99,10 @@ function SonaphiMedia({ onOpen }) {
   const [setNode, visible] = useInView()
 
   return (
-    <div ref={setNode} className="absolute inset-0" onClick={onOpen}>
+    <div ref={setNode} className="absolute inset-0" data-interactive onClick={onOpen}>
       <ScaledStage {...narrow}>
         <div className="flex h-full items-center justify-center font-sans font-normal">
-          <div className="scale-[0.9]" onClick={(e) => e.stopPropagation()}>
+          <div className="scale-[0.9]" data-interactive="false" onClick={(e) => e.stopPropagation()}>
             <VRIScreen isVisible={visible} />
           </div>
         </div>
