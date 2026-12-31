@@ -44,6 +44,7 @@ export default function ChatBird() {
   const busy = useRef(false)
   const sleepTimer = useRef()
   const waits = useRef([])
+  const missed = useRef(null)
 
   const show = (next, { file = next, loop = false, from = 0 } = {}) => {
     state.current = next
@@ -57,6 +58,7 @@ export default function ChatBird() {
     bird.currentTime = from
     bird.play().then(() => {
       if (turn !== latest.current) return
+      missed.current = null
       front.current = index
       old.style.zIndex = 0
       bird.style.transition = 'none'
@@ -66,7 +68,11 @@ export default function ChatBird() {
       bird.style.transition = 'opacity 300ms ease'
       bird.style.opacity = 1
       old.pause()
-    }).catch(() => {})
+    }).catch(() => {
+      /* Browsers can refuse to start a video in a background tab. Keep the
+         clip so it can be played when the visitor comes back. */
+      if (turn === latest.current) missed.current = [next, { file, loop, from }]
+    })
   }
 
   /* Let a looping clip finish its round, then hold its last frame. */
@@ -107,6 +113,12 @@ export default function ChatBird() {
       clearTimeout(hello)
       pending.forEach(clearTimeout)
     }
+  }, [])
+
+  useEffect(() => {
+    const replay = () => { if (!document.hidden && missed.current) show(...missed.current) }
+    document.addEventListener('visibilitychange', replay)
+    return () => document.removeEventListener('visibilitychange', replay)
   }, [])
 
   useEffect(() => {
@@ -214,7 +226,7 @@ export default function ChatBird() {
         onMouseEnter={() => { if (state.current === 'sleeping') poke(); else if (state.current === 'rest') show('hello') }}
         aria-label={open ? 'Close chat' : 'Open chat'}
         aria-expanded={open}
-        className="fixed bottom-4 right-4 z-50 size-20 cursor-pointer overflow-hidden rounded-full bg-[#d9d4d1] shadow-lg transition-transform hover:scale-105 sm:bottom-6 sm:right-6 sm:size-24"
+        className="fixed bottom-4 right-4 z-50 size-20 cursor-pointer overflow-hidden rounded-full bg-[#d9d4d1] shadow-lg transition-transform hover:scale-105 motion-safe:animate-[birdie-float_3.6s_ease-in-out_infinite] sm:bottom-6 sm:right-6 sm:size-24"
       >
         <span className="relative isolate block size-full">
           {[0, 1].map((i) => (
@@ -232,6 +244,7 @@ export default function ChatBird() {
           ))}
         </span>
       </button>
+      <style>{'@keyframes birdie-float { 50% { translate: 0 -10px; } }'}</style>
     </div>
   )
 }
