@@ -220,7 +220,7 @@ export default function BirdieCaseStudy() {
         style={{ backgroundImage: 'radial-gradient(ellipse 80% 70% at 30% 20%, #ece7fb 0%, #f7eef4 55%, #eef3fb 100%)' }}
       >
         <BirdieBubble className="mb-10 w-44 sm:w-56" />
-        <h1 className="font-serif text-4xl lg:text-6xl text-gray-900 leading-tight mb-6">AI Chatbot Birdie</h1>
+        <h1 className="font-serif text-4xl lg:text-6xl text-gray-900 leading-tight mb-6">Birdie, a chatbot companion</h1>
         <p className="text-[17px] text-gray-600 max-w-[580px] leading-relaxed mb-10">
           A small companion that sits in the corner of this portfolio and reacts while you ask about my work.
         </p>
