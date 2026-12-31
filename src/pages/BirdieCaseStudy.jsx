@@ -287,7 +287,7 @@ export default function BirdieCaseStudy() {
 
           <ContentSection id="emotions" eyebrow="Emotions" title="Every moment gets a reaction">
             <p className={`${paragraph} mb-8`}>
-              ChatGPT suggested a set of interaction states. I used it as a starting list, then tied reactions to things a visitor actually does.
+              ChatGPT suggested a set of interaction states. I used it as a starting list, then tied reactions to things a visitor actually does. To create the videos, I used the Midjourney image of the bird and generated each emotion in Google Flow.
             </p>
             <figure className="mb-8">
               <img src={chatgpt} alt="ChatGPT table mapping interface states such as idle, thinking and goodbye to bird behaviour" className={frame} />
@@ -319,6 +319,16 @@ export default function BirdieCaseStudy() {
           <ContentSection id="animation" eyebrow="Animation" title="Bringing the states to life">
             <p className={`${paragraph} mb-8`}>
               I animated the Midjourney image in Google Flow, one clip per state. Asking for the first and last frames to match let each reaction return to where it started.
+            </p>
+            <h3 className="font-medium text-gray-900 mb-3">The video prompt, summarized</h3>
+            <ul className={`${paragraph} list-disc pl-5 mb-6`}>
+              <li><strong>Camera:</strong> completely stationary, with no zooming, panning, tilting, rotating or cuts. Same angle and distance, bird centered.</li>
+              <li><strong>Movement:</strong> small, eased gestures from the eyes, beak and wings, with the head and body nearly still.</li>
+              <li><strong>Consistency:</strong> the same character, colors, lighting and background in every clip.</li>
+              <li><strong>Looping:</strong> 1–3 seconds, starting from the reference image and ending on a matching frame.</li>
+            </ul>
+            <p className={`${paragraph} mb-8`}>
+              I had to experiment a little to make sure the bird fit inside a floating bubble.
             </p>
             <figure className="mb-8">
               <img src={flow} alt="Google Flow project with bird video clips and the prompt for the falling asleep state" className={frame} />
