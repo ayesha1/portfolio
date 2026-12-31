@@ -215,7 +215,7 @@ export default function Home() {
             <WorkCard id="case-birdie" size="wide" {...card('AI', '0→1', '3D / XR')} title="Birdie, a chatbot companion" client="Personal Project 2026" to="/case-study/birdie">
               <ScaledStage {...wide}>
                 <div className="flex h-full items-center justify-center">
-                  <BirdieBubble className="w-[320px]" />
+                  <BirdieBubble className="w-[260px]" />
                 </div>
               </ScaledStage>
             </WorkCard>

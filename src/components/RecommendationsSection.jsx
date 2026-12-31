@@ -38,7 +38,7 @@ const recs = [
 function RecCard({ rec, expanded, onToggle }) {
   return (
     <div
-      className="flex-shrink-0 rounded-2xl p-6 transition-all duration-500 cursor-pointer"
+      className="flex flex-col flex-shrink-0 rounded-2xl p-6 transition-all duration-500 cursor-pointer"
       style={{
         width: expanded ? '500px' : '320px',
         background: 'white',
@@ -80,7 +80,7 @@ function RecCard({ rec, expanded, onToggle }) {
 
       {/* Read more */}
       <button
-        className="mt-3 text-[12px] font-medium text-gray-400 hover:text-gray-700 transition-colors flex items-center gap-1"
+        className="mt-auto self-start pt-3 text-[12px] font-medium text-gray-400 hover:text-gray-700 transition-colors flex items-center gap-1"
         onClick={(e) => { e.stopPropagation(); onToggle() }}
       >
         {expanded ? 'Read less' : 'Read more'}
@@ -92,8 +92,45 @@ function RecCard({ rec, expanded, onToggle }) {
   )
 }
 
-/* `matchPage` uses the About page's type and side margins. */
+/* The About page version: same grid, type and rules as its other sections. */
+function PageRecommendations() {
+  const [expanded, setExpanded] = useState(null)
+
+  return (
+    <section id="recommendations" className="grid grid-cols-1 gap-x-5 gap-y-6 lg:grid-cols-[693fr_979fr]">
+      <h2 className="text-[32px] leading-10 tracking-[-1.32px]">Recommendations</h2>
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
+        {recs.map((rec, i) => (
+          <li key={rec.name} className="flex flex-col border-t border-line py-4">
+            <div className="flex items-center gap-3">
+              <img src={rec.image} alt="" className="size-16 shrink-0 rounded-full object-cover" />
+              <div className="min-w-0">
+                <h3 className="text-xl leading-7 tracking-[-0.52px]">{rec.name}</h3>
+                <p className="text-sm leading-[22px] tracking-[-0.08px]">{rec.title}</p>
+              </div>
+            </div>
+            <p className="mt-2 font-geist-mono text-[10px] font-normal uppercase leading-[21.2px] tracking-[0.64px] text-muted">{rec.company}</p>
+            <p className="mt-2 whitespace-pre-line text-sm leading-[22px] tracking-[-0.08px]">{expanded === i ? rec.full : rec.short}</p>
+            <button
+              type="button"
+              aria-expanded={expanded === i}
+              className="mt-auto self-start pt-3 font-geist-mono text-xs font-normal uppercase tracking-[0.64px] text-muted hover:text-ink"
+              onClick={() => setExpanded(expanded === i ? null : i)}
+            >
+              {expanded === i ? 'Read less' : 'Read more'}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default function RecommendationsSection({ matchPage }) {
+  return matchPage ? <PageRecommendations /> : <CarouselRecommendations />
+}
+
+function CarouselRecommendations() {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
   const [expanded, setExpanded] = useState(null)
@@ -108,25 +145,25 @@ export default function RecommendationsSection({ matchPage }) {
   }, [])
 
   return (
-    <section id="recommendations" className={`relative bg-white overflow-hidden ${matchPage ? '-mx-4' : 'py-24'}`}>
-      <div ref={ref} className={matchPage ? '' : 'max-w-[1400px] mx-auto'}>
+    <section id="recommendations" className="relative bg-white overflow-hidden py-24">
+      <div ref={ref} className="max-w-[1400px] mx-auto">
         {/* Heading */}
         <div
-          className={`mb-12 transition-all duration-1000 ${matchPage ? 'px-4' : 'px-8 lg:px-16'}`}
+          className="mb-12 px-8 transition-all duration-1000 lg:px-16"
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0)' : 'translateY(30px)',
           }}
         >
-          <p className={`text-[11px] uppercase text-gray-400 mb-3 ${matchPage ? 'font-geist-mono font-normal tracking-[0.64px]' : 'font-medium tracking-[0.2em]'}`}>Recommendations</p>
-          <h2 className={matchPage ? 'text-[32px] leading-10 tracking-[-1.32px] text-ink' : 'font-serif text-3xl lg:text-5xl text-gray-900 leading-tight max-w-[700px]'}>
+          <p className="text-[11px] uppercase text-gray-400 mb-3 font-medium tracking-[0.2em]">Recommendations</p>
+          <h2 className="font-serif text-3xl lg:text-5xl text-gray-900 leading-tight max-w-[700px]">
             Don't just take my word for it, hear theirs.
           </h2>
         </div>
 
         {/* Horizontal scroll cards */}
         <div
-          className={`flex items-start gap-5 overflow-x-auto pb-6 transition-all duration-1000 ${matchPage ? 'justify-center-safe px-4' : 'px-8 lg:px-16'}`}
+          className="flex items-stretch gap-5 overflow-x-auto px-8 pb-6 transition-all duration-1000 lg:px-16"
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0)' : 'translateY(30px)',
@@ -143,7 +180,7 @@ export default function RecommendationsSection({ matchPage }) {
             />
           ))}
           {/* Spacer at end */}
-          {!matchPage && <div className="flex-shrink-0 w-8" />}
+          <div className="flex-shrink-0 w-8" />
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import BirdieBubble from '../components/BirdieBubble'
 import midjourney from '../home-media/birdie-midjourney.jpg'
 import chatgpt from '../home-media/birdie-chatgpt.jpg'
 import flow from '../home-media/birdie-flow.jpg'
+import { videoPrompt } from './birdieVideoPrompt'
 import states from '../home-media/birdie-states.mp4'
 import chat from '../home-media/birdie-chat.mp4'
 import helloState from '../home-media/birdie-state-hello.mp4'
@@ -158,6 +159,52 @@ function SleepChart() {
   )
 }
 
+function CopyButton({ text }) {
+  const [status, setStatus] = useState('Copy prompt')
+
+  useEffect(() => {
+    if (status === 'Copy prompt') return undefined
+    const timer = setTimeout(() => setStatus('Copy prompt'), 2000)
+    return () => clearTimeout(timer)
+  }, [status])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setStatus('Copied')
+    } catch {
+      /* Some browsers block the clipboard API, so copy from a hidden field. */
+      const field = document.createElement('textarea')
+      field.value = text
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.appendChild(field)
+      field.select()
+      const copied = document.execCommand('copy')
+      field.remove()
+      setStatus(copied ? 'Copied' : 'Copy failed')
+    }
+  }
+
+  return (
+    <button type="button" onClick={copy} aria-label="Copy prompt" title={status} className="flex h-8 min-w-8 items-center justify-center rounded-full border border-gray-200 bg-white px-2 text-[12px] text-gray-600 hover:text-gray-900">
+      {status === 'Copy failed' ? status : (
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          {status === 'Copied' ? (
+            <path d="M20 6 9 17l-5-5" />
+          ) : (
+            <>
+              <rect x="9" y="9" width="12" height="12" rx="2" />
+              <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+            </>
+          )}
+        </svg>
+      )}
+      <span className="sr-only" aria-live="polite">{status === 'Copied' ? 'Copied' : ''}</span>
+    </button>
+  )
+}
+
 function ContentSection({ id, eyebrow, title, children }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
@@ -263,12 +310,19 @@ export default function BirdieCaseStudy() {
                 </div>
               ))}
             </dl>
-            <ol className="grid gap-2 sm:grid-cols-5">
+            <ol className="flex flex-col items-stretch gap-1 sm:flex-row">
               {pipeline.map((step, i) => (
-                <li key={step.job} className="rounded-xl bg-gray-50 p-4">
-                  <p className="text-[11px] text-gray-400">{i + 1}</p>
-                  <p className="text-[14px] font-medium text-gray-900">{step.tool}</p>
-                  <p className="mt-1 text-[12px] leading-snug text-gray-500">{step.job}</p>
+                <li key={step.job} className="flex flex-col items-center gap-1 sm:flex-1 sm:flex-row">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-gray-300">
+                      <span className="sm:hidden">↓</span>
+                      <span className="hidden sm:inline">→</span>
+                    </span>
+                  )}
+                  <div className={`${node} flex w-full flex-col justify-center self-stretch !px-2 sm:flex-1`}>
+                    <p className="text-[14px] font-medium text-gray-900">{step.tool}</p>
+                    <p className="mt-1 text-[12px] leading-snug text-gray-500">{step.job}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -278,6 +332,9 @@ export default function BirdieCaseStudy() {
             <p className={`${paragraph} mb-6`}>I worked out the prompt with ChatGPT, then ran it in Midjourney.</p>
             <blockquote className="mb-8 space-y-3 rounded-2xl bg-gray-50 p-6 text-[13px] leading-relaxed text-gray-600">
               {prompt.map((part) => <p key={part}>{part}</p>)}
+              <div className="flex justify-end">
+                <CopyButton text={prompt.join('\n\n')} />
+              </div>
             </blockquote>
             <figure>
               <img src={midjourney} alt="Midjourney results: several iridescent pastel bird characters next to the prompt" className={frame} />
@@ -330,6 +387,13 @@ export default function BirdieCaseStudy() {
             <p className={`${paragraph} mb-8`}>
               I had to experiment a little to make sure the bird fit inside a floating bubble.
             </p>
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <h3 className="font-medium text-gray-900">The full video prompt (state: goodbye)</h3>
+              <CopyButton text={videoPrompt} />
+            </div>
+            <blockquote tabIndex={0} className="mb-8 max-h-80 overflow-y-auto whitespace-pre-line rounded-2xl bg-gray-50 p-6 text-[13px] leading-relaxed text-gray-600">
+              {videoPrompt.split('**').map((part, i) => (i % 2 ? <strong key={i} className="text-gray-900">{part}</strong> : part))}
+            </blockquote>
             <figure className="mb-8">
               <img src={flow} alt="Google Flow project with bird video clips and the prompt for the falling asleep state" className={frame} />
               <figcaption className={caption}>Generating the states in Google Flow.</figcaption>
