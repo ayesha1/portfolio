@@ -28,12 +28,15 @@ export default function WorkCard({ id, size, title, client, to, href, interactiv
      to match. Filtered, a wide card can be alone in a row, so it keeps its ratio. */
   const stretched = size === 'wide' && stretch ? 'lg:aspect-auto lg:flex-1' : ''
 
+  /* Cards that leave the site turn the cursor into an arrow. */
+  const cursor = href ? { 'data-card': true, 'data-cursor': 'arrow' } : {}
+
   return (
     <article id={id} className={`${hidden ? 'hidden' : 'flex'} scroll-mt-4 flex-col gap-2 ${spans[size]}`}>
-      <Media {...mediaProps} className={`relative block overflow-hidden border border-line bg-surface ${shapes[size]} ${stretched}`}>
+      <Media {...mediaProps} {...cursor} className={`relative block overflow-hidden border border-line bg-surface ${shapes[size]} ${stretched}`}>
         {children}
       </Media>
-      <Target to={to} href={href} className="block text-ui">
+      <Target to={to} href={href} {...cursor} className="block text-ui">
         <h3 className="text-ink">{title}</h3>
         <p className="text-muted">{client}</p>
       </Target>

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import CustomCursor from '../components/CustomCursor'
 import SiteHeader from '../components/SiteHeader'
 import WorkCard from '../components/WorkCard'
+import BirdieBubble from '../components/BirdieBubble'
 import ScaledStage from '../components/ScaledStage'
 import ViewerPrototype from '../components/ViewerPrototype'
 import ChatbotDemo from '../components/ChatbotDemo'
@@ -198,13 +199,26 @@ export default function Home() {
               <ViewerMedia onOpen={() => navigate('/case-study/viewer')} />
             </WorkCard>
 
-            <WorkCard id="case-telus" size="narrow" {...card('AI', 'Consumer')} title="Designing for the Future of Telecom" client="Thoughtworks, Google x Telus" to="/case-study/telus" interactive>
+            <WorkCard id="case-telus" size="narrow" {...card('AI', 'Consumer')} title="Designing for the Future of Telecom" client="Thoughtworks, Google x Telus 2021" to="/case-study/telus" interactive>
               <TelusMedia onOpen={() => navigate('/case-study/telus')} />
             </WorkCard>
-            <WorkCard size="wide" {...card('AI', 'Consumer')} title="AI Virtual Co-host for streaming using Vision, NVIDIA and Inworld AI" client="Logitech" href="https://www.youtube.com/watch?v=6nJQ91-a0IY&t=1s">
+            <WorkCard size="wide" {...card('AI', 'Consumer')} title="AI Virtual Co-host for streaming using Vision, NVIDIA and Inworld AI" client="Logitech 2026" href="https://www.youtube.com/watch?v=6nJQ91-a0IY&t=1s">
               <VideoMedia frame={wide} src={sidekickVideo} poster={sidekickPoster} label="Screen recording of Sidekick in Streamlabs Desktop" className="w-[833px]" />
             </WorkCard>
 
+            <WorkCard id="case-sonaphi" size="narrow" {...card('AI', 'Health Tech', '0→1')} title="Research App that Powers AI COVID-19 Testing" client="Sonaphi 2021" to="/case-study/sonaphi" interactive>
+              <SonaphiMedia onOpen={() => navigate('/case-study/sonaphi')} />
+            </WorkCard>
+            <WorkCard size="wide" {...card('Platform', 'Design Systems', '3D / XR')} title="3D World Editor Design System" client="Napster 2024" to="/case-study/editor">
+              <VideoMedia frame={wide} src={editorVideo} poster={editorPoster} label="Screen recording of the 3D world editor" className="w-[833px]" />
+            </WorkCard>
+            <WorkCard id="case-birdie" size="wide" {...card('AI', '0→1', '3D / XR')} title="AI Chatbot Birdie" client="Personal Project 2026" to="/case-study/birdie">
+              <ScaledStage {...wide}>
+                <div className="flex h-full items-center justify-center">
+                  <BirdieBubble className="w-[320px]" />
+                </div>
+              </ScaledStage>
+            </WorkCard>
             <WorkCard size="narrow" {...card('AI', '0→1')} title="Fine-tuning AI images, not starting over" client="Forma, Personal Project 2025" href="https://www.youtube.com/watch?v=bZqROSbOVIM">
               <ScaledStage {...narrow}>
                 <div className="flex h-full items-center justify-center">
@@ -212,12 +226,7 @@ export default function Home() {
                 </div>
               </ScaledStage>
             </WorkCard>
-            <WorkCard id="case-sonaphi" size="narrow" {...card('AI', 'Health Tech', '0→1')} title="Research App that Powers AI COVID-19 Testing" client="Sonaphi" to="/case-study/sonaphi" interactive>
-              <SonaphiMedia onOpen={() => navigate('/case-study/sonaphi')} />
-            </WorkCard>
-            <WorkCard size="narrow" {...card('Platform', 'Design Systems', '3D / XR')} title="3D World Editor Design System" client="Napster" to="/case-study/editor">
-              <VideoMedia frame={narrow} src={editorVideo} poster={editorPoster} label="Screen recording of the 3D world editor" className="w-[505px]" />
-            </WorkCard>          </div>
+          </div>
         </section>
       </main>
     </div>

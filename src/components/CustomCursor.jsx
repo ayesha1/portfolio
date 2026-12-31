@@ -104,15 +104,17 @@ export default function CustomCursor() {
         style={{
           width: onCard ? '60px' : onClickable ? '36px' : '12px',
           height: onCard ? '60px' : onClickable ? '36px' : '12px',
-          background: onCard
+          background: cursorIcon === 'arrow'
+            ? '#141414'
+            : onCard
             ? `radial-gradient(circle, ${colors.bg} 0%, transparent 70%)`
             : onHero ? 'rgba(255, 255, 255, 0.8)' : 'rgba(180, 140, 170, 0.5)',
-          border: onCard ? `1.5px solid ${colors.border}` : 'none',
+          border: onCard && cursorIcon !== 'arrow' ? `1.5px solid ${colors.border}` : 'none',
           transition: 'width 0.4s cubic-bezier(0.23,1,0.32,1), height 0.4s cubic-bezier(0.23,1,0.32,1), background 0.3s ease, border 0.3s ease',
           backdropFilter: onCard ? 'blur(2px)' : 'none',
         }}
       >
-        {onCard && cursorIcon === 'external' && (
+        {onCard && (cursorIcon === 'external' || cursorIcon === 'arrow') && (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))' }}>
             <path d="M7 17L17 7" />
             <path d="M8 7h9v9" />
