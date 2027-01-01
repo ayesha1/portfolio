@@ -206,12 +206,6 @@ export default function Home() {
               <VideoMedia frame={wide} src={sidekickVideo} poster={sidekickPoster} label="Screen recording of Sidekick in Streamlabs Desktop" className="w-[833px]" />
             </WorkCard>
 
-            <WorkCard id="case-sonaphi" size="narrow" {...card('AI', 'Health Tech', '0→1')} title="Research App that Powers AI COVID-19 Testing" client="Sonaphi 2021" to="/case-study/sonaphi" interactive>
-              <SonaphiMedia onOpen={() => navigate('/case-study/sonaphi')} />
-            </WorkCard>
-            <WorkCard size="wide" {...card('Platform', 'Design Systems', '3D / XR')} title="3D World Editor Design System" client="Napster 2024" to="/case-study/editor">
-              <VideoMedia frame={wide} src={editorVideo} poster={editorPoster} label="Screen recording of the 3D world editor" className="w-[833px]" />
-            </WorkCard>
             <WorkCard id="case-birdie" size="wide" {...card('AI', '0→1', '3D / XR')} title="Birdie, a chatbot companion" client="Personal Project 2026" to="/case-study/birdie">
               <ScaledStage {...wide}>
                 <div className="flex h-full items-center justify-center">
@@ -225,6 +219,13 @@ export default function Home() {
                   <img src={forma} alt="" className="w-[410px] rounded-lg" />
                 </div>
               </ScaledStage>
+            </WorkCard>
+
+            <WorkCard id="case-sonaphi" size="narrow" {...card('AI', 'Health Tech', '0→1')} title="Research App that Powers AI COVID-19 Testing" client="Sonaphi 2021" to="/case-study/sonaphi" interactive>
+              <SonaphiMedia onOpen={() => navigate('/case-study/sonaphi')} />
+            </WorkCard>
+            <WorkCard size="wide" {...card('Platform', 'Design Systems', '3D / XR')} title="3D World Editor Design System" client="Napster 2024" to="/case-study/editor">
+              <VideoMedia frame={wide} src={editorVideo} poster={editorPoster} label="Screen recording of the 3D world editor" className="w-[833px]" />
             </WorkCard>
           </div>
         </section>
